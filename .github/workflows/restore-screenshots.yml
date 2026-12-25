@@ -1,0 +1,39 @@
+name: restore-screenshots
+on:
+  push:
+    branches:
+      - main
+      - screenshot-upload-test
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode screenshots
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(docs/screenshots/*.png.b64)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "no staged screenshots"
+            exit 0
+          fi
+          for f in "${files[@]}"; do
+            base64 -d "$f" > "${f%.b64}"
+          done
+          file docs/screenshots/*.png
+      - name: Commit PNG screenshots
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/*.png
+          git rm -f docs/screenshots/*.png.b64 || true
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Add public UI screenshots"
+          git push
