@@ -4,6 +4,19 @@ Trade Scoreboard is a local weekly scoreboard for **MetaTrader 5 Strategy Tester
 
 It runs on your own machine. The reports stay in a folder you choose.
 
+## Screenshots
+
+These screens use the sample reports included in this repository.
+
+![COMPARE view of the sample systems](docs/screenshots/01-main.png)
+
+![COMBO view of the combined sample account](docs/screenshots/02-combo.png)
+
+![Folder settings for the reports folder](docs/screenshots/03-folders.png)
+
+![WEEKS view of the combined account](docs/screenshots/04-weeks.png)
+
+
 ## Why the score has to be in R
 
 A dollar result cannot compare systems, and it cannot be added across them.
