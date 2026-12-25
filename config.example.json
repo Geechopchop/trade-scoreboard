@@ -1,0 +1,15 @@
+{
+  "port": 8777,
+  "reports_dir": "./reports",
+  "vault": "",
+  "news_file": "rednewscalendar.md",
+  "bucket": "entry",
+  "roll_weekend": true,
+  "mode": "3",
+  "theme": "cyber",
+  "history_weeks": 52,
+  "reports_dirs": [],
+  "sweep_roots": [],
+  "risk_unit": 2000,
+  "auto_refresh": true
+}
