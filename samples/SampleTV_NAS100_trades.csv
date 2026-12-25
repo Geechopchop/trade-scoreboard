@@ -1,0 +1,5 @@
+Trade #,Type,Date and Time,Signal,Price USD,Position size (qty),Net P&L USD
+1,Entry long,2026-12-21 10:00,SampleTV,16000,1,0
+1,Exit long,2026-12-21 15:00,SampleTV,16020,1,2000
+2,Entry short,2026-12-22 10:00,SampleTV,16050,1,0
+2,Exit short,2026-12-22 14:00,SampleTV,16030,1,2000
